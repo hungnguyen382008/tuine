@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathMentor AI – Gia sư Xác suất Toan hoc cua ban</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- MathJax for rendering math equations -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">∑</div>
+      <div class="logo-text">
+        <span class="logo-title">MathMentor</span>
+        <span class="logo-sub">AI Xác suất</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" title="Đóng/mở bảng điều hướng">☰</button>
+  </div>
+
+  <button class="new-chat-btn" id="newChatBtn">
+    <span>✦</span> Cuộc hội thoại mới
+  </button>
+
+  <div class="history-section">
+    <p class="history-label">Lịch sử hội thoại</p>
+    <div class="history-list" id="historyList">
+      <div class="history-empty">Chưa có lịch sử hội thoại nào.</div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="footer-badge">Powered by Gemini AI</div>
+  </div>
+</aside>
+
+<!-- ===== MAIN PANEL ===== -->
+<main class="main-panel" id="mainPanel">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="topbar-toggle" id="topbarToggle" title="Mở/đóng thanh bên">☰</button>
+    <div class="topbar-title">
+      <span class="topbar-icon">∑</span>
+      MathMentor AI
+    </div>
+    <div class="topbar-badges">
+      <span class="badge-topic">Xác suất &amp; Thống kê</span>
+    </div>
+  </header>
+
+  <!-- Welcome Screen -->
+  <section class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-content">
+      <div class="welcome-logo">∑</div>
+      <h1 class="welcome-title">Xin chào! Tôi là <span class="highlight">MathMentor AI</span></h1>
+      <p class="welcome-sub">Gia sư toán chuyên biệt về <strong>Xác suất &amp; Thống kê</strong> dành cho học sinh lớp 12.</p>
+      <div class="quick-prompts">
+        <p class="quick-label">Thử hỏi ngay:</p>
+        <div class="quick-grid">
+          <button class="quick-btn" data-q="Xác suất là gì? Giải thích đơn giản cho tôi.">📘 Xác suất là gì?</button>
+          <button class="quick-btn" data-q="Giải thích sự kiện độc lập và phụ thuộc trong xác suất.">🔗 Sự kiện độc lập</button>
+          <button class="quick-btn" data-q="Công thức Bayes là gì và khi nào dùng?">📐 Công thức Bayes</button>
+          <button class="quick-btn" data-q="Cho ví dụ bài toán xác suất lớp 12 và hướng dẫn giải.">✏️ Bài tập ví dụ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chat Area -->
+  <section class="chat-area" id="chatArea" style="display:none;">
+    <div class="messages" id="messages"></div>
+  </section>
+
+  <!-- Input Bar -->
+  <div class="input-section">
+    <!-- Document upload panel -->
+    <div class="doc-panel" id="docPanel" style="display:none;">
+      <div class="doc-header">
+        <span>📄 Tài liệu đính kèm</span>
+        <button class="doc-clear" id="docClear">Xóa tài liệu</button>
+      </div>
+      <div class="doc-preview" id="docPreview"></div>
+    </div>
+
+    <div class="input-bar">
+      <label class="attach-btn" for="fileInput" title="Đính kèm tài liệu toán">
+        📎
+        <input type="file" id="fileInput" accept=".txt,.pdf,.png,.jpg,.jpeg" style="display:none;" />
+      </label>
+      <textarea
+        id="userInput"
+        class="chat-input"
+        placeholder="Nhập câu hỏi về xác suất, thống kê… hoặc đính kèm tài liệu bài toán của bạn"
+        rows="1"
+      ></textarea>
+      <button class="send-btn" id="sendBtn" title="Gửi câu hỏi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <p class="input-hint">MathMentor AI có thể mắc lỗi. Hãy kiểm tra lại kết quả với giáo viên của bạn.</p>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
